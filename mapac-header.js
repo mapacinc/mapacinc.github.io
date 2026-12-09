@@ -143,7 +143,7 @@ gtag('js', new Date());
   li.className = 'has-sub election-drop';
   li.innerHTML = '<a href="election-2027.html" aria-haspopup="true" aria-expanded="false">Election 2027 \u25be</a>' +
     '<ul class="sub" aria-label="States with 2027 elections">' +
-    '<li><a href="virginia-2027.html">Virginia</a></li>' +
+    '<li><a href="virginia-2027.html">Virginia Election 2027</a></li>' +
     '</ul>';
   // Place it after "Voter Guide & Results", before "Take Action".
   var anchor = null;
@@ -175,4 +175,19 @@ gtag('js', new Date());
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') setOpen(false);
   });
+})();
+
+/* Dec 8, 2026 — homepage cleanup (Elias): remove the outdated 2026 Election
+   Results Summary block (#homeSummary — the CAIR California roundup of how
+   Muslim candidates did in the 2026 midterms, at the top of the home page)
+   and the Donate button in the header (a.mapac-cta). Done here, not in
+   index.html, because index.html is 5.4 MB and the push tool rejects it
+   (HTTP 413, tried Dec 8, 2026). The Donate page/section itself is
+   untouched. Runs on any page loading this file; the elements exist only
+   on the homepage. */
+(function () {
+  var summary = document.getElementById('homeSummary');
+  if (summary) summary.remove();
+  var donateBtn = document.querySelector('a.mapac-cta');
+  if (donateBtn) donateBtn.remove();
 })();
