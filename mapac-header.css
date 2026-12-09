@@ -382,3 +382,28 @@ header.site .mapac-cta:hover {
 @keyframes voiceBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .voice-pulse .voice-btn{animation:voiceBtn 2.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.voice-pulse,.voice-pulse .voice-btn{animation:none}}
+
+/* Election 2027 dropdown — item injected by mapac-header.js into #mapacMenu.
+   Future states: add one <li> inside the dropdown <ul class="sub"> in the
+   injector (mapac-header.js) and a matching card in election-2027.html. */
+header.site nav.mapac-nav li.has-sub{position:relative}
+header.site nav.mapac-nav ul.sub{
+  position:absolute;top:100%;left:0;z-index:60;
+  display:none;min-width:200px;margin:6px 0 0;padding:6px;
+  list-style:none;background:#fff;border:1px solid var(--mapac-line);
+  border-radius:12px;box-shadow:0 12px 32px rgba(18,32,59,.18);
+}
+header.site nav.mapac-nav li.has-sub:hover > ul.sub,
+header.site nav.mapac-nav li.has-sub:focus-within > ul.sub,
+header.site nav.mapac-nav li.has-sub.open > ul.sub{display:block}
+header.site nav.mapac-nav ul.sub li{border-bottom:0}
+header.site nav.mapac-nav ul.sub a{padding:10px 12px;white-space:nowrap}
+header.site nav.mapac-nav ul.sub a::after{display:none}
+@media (max-width:900px){
+  header.site nav.mapac-nav li.has-sub{display:flex;flex-direction:column}
+  header.site nav.mapac-nav li.has-sub.open > ul.sub{
+    position:static;display:flex;flex-direction:column;
+    min-width:0;margin:0 0 6px;padding:0 0 0 14px;
+    border:0;border-radius:0;box-shadow:none;background:transparent;
+  }
+}
