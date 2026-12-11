@@ -271,9 +271,38 @@
   .detail-table th,.detail-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
   .detail-table th{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--panel)}
   .pay-note{font-size:14.5px;color:var(--muted)}
+
+  /* MAPAC main banner/menu — same sitebar + pagesnav as take-action.html */
+  .mapac-sitebar{background:#1b2a4a;color:#fff;border-bottom:1px solid #2a3f66;font-family:Arial,Helvetica,sans-serif}
+  .mapac-sitebar .mapac-bar-in{max-width:880px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px}
+  .mapac-sitebar .mapac-brand{font-weight:700;font-size:20px;letter-spacing:.5px;color:#fff;text-decoration:none}
+  .mapac-sitebar .mapac-brand small{display:block;font-size:11px;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  .mapac-sitebar a.mapac-back{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.5)}
+  .mapac-sitebar a.mapac-back:hover{background:#c9a227;color:#1b2a4a;border-color:#c9a227}
+  .mapac-pagesnav{background:#2a3f66;color:#fff;font-family:Arial,Helvetica,sans-serif}
+  .mapac-pagesnav .mapac-bar-in{max-width:880px;margin:0 auto;display:flex;gap:4px 14px;flex-wrap:wrap;padding:9px 18px;font-size:13px}
+  .mapac-pagesnav a{color:#fff;text-decoration:none}
+  .mapac-pagesnav a:hover{color:#e6c566;text-decoration:underline}
+  .mapac-pagesnav a[aria-current="page"]{color:#e6c566;font-weight:700}
+  .mapac-pagesnav .mapac-lbl{color:#e6c566;font-weight:700}
 </style>
 </head>
 <body>
+<div class="mapac-sitebar"><div class="mapac-bar-in">
+  <a class="mapac-brand" href="https://mapac.org">MAPAC<small>Muslim American Political Action Committee</small></a>
+  <a class="mapac-back" href="https://mapac.org">&larr; Back to mapac.org</a>
+</div></div>
+<nav class="mapac-pagesnav" aria-label="All MAPAC pages"><div class="mapac-bar-in">
+  <span class="mapac-lbl">All pages:</span>
+  <a href="index.html">Home</a>
+  <a href="index.html#/results">Voter Guide &amp; Results</a>
+  <a href="virginia-2027.html" aria-current="page">Virginia Election 2027</a>
+  <a href="take-action.html">Take Action</a>
+  <a href="action.html">Email your officials</a>
+  <a href="contact-officials.html">Contact officials yourself</a>
+  <a href="index.html#/volunteer">Volunteer</a>
+  <a href="index.html#/donate">Donate</a>
+</div></nav>
 <div class="wrap">
 
   <form class="find-form" data-top-address-form>
