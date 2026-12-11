@@ -128,11 +128,12 @@ gtag('js', new Date());
 </section>`);
 })();
 
-/* Election 2027 menu — "Election 2027" top-level item linking to the hub page
-   (election-2027.html), with a state dropdown (Virginia first; add future
-   states as <li> entries in the submenu below and as cards in
-   election-2027.html). Injected by JS so the 5.4 MB index.html never needs
-   a push. Runs on any page that loads this file and carries #mapacMenu. */
+/* Virginia Election 2027 menu — single top-level item linking straight to
+   virginia-2027.html (simplified Dec 11, 2026 at Elias's direction: only
+   Virginia exists, so no "Election 2027" hub/dropdown; election-2027.html
+   now redirects here. Add other states as separate pages/menu items later
+   if ever). Injected by JS so the 5.4 MB index.html never needs a push.
+   Runs on any page that loads this file and carries #mapacMenu. */
 (function () {
   var menu = document.getElementById('mapacMenu');
   if (!menu) return;
@@ -140,11 +141,8 @@ gtag('js', new Date());
   if (!list || list.querySelector('.election-drop')) return;
 
   var li = document.createElement('li');
-  li.className = 'has-sub election-drop';
-  li.innerHTML = '<a href="election-2027.html" aria-haspopup="true" aria-expanded="false">Election 2027 \u25be</a>' +
-    '<ul class="sub" aria-label="States with 2027 elections">' +
-    '<li><a href="virginia-2027.html">Virginia Election 2027</a></li>' +
-    '</ul>';
+  li.className = 'election-drop';
+  li.innerHTML = '<a href="virginia-2027.html">Virginia Election 2027</a>';
   // Place it after "Voter Guide & Results", before "Take Action".
   var anchor = null;
   for (var i = 0; i < list.children.length; i++) {
@@ -153,28 +151,10 @@ gtag('js', new Date());
   }
   if (anchor) list.insertBefore(li, anchor); else list.appendChild(li);
 
-  var toggle = li.querySelector('a');
-  function setOpen(open) {
-    li.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
+  // Mark the item active when the visitor is on the Virginia 2027 page.
+  if (/virginia-2027\.html/i.test(window.location.pathname)) {
+    li.querySelector('a').classList.add('active');
   }
-  // Mark the item active when the visitor is on an Election 2027 page.
-  if (/election-2027\.html|virginia-2027\.html/i.test(window.location.pathname)) {
-    toggle.classList.add('active');
-  }
-  toggle.addEventListener('click', function (event) {
-    // First click opens the dropdown; a second click follows the hub link.
-    if (!li.classList.contains('open')) {
-      event.preventDefault();
-      setOpen(true);
-    }
-  });
-  document.addEventListener('click', function (event) {
-    if (!li.contains(event.target)) setOpen(false);
-  });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') setOpen(false);
-  });
 })();
 
 /* Dec 8, 2026 — homepage cleanup (Elias): remove the outdated 2026 Election
