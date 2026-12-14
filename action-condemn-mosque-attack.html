@@ -22,9 +22,9 @@
 <label class="small" for="wlast">Last Name</label><input id="wlast" oninput="updateLetter();fillActionNetwork()" placeholder="Last Name" autocomplete="family-name">
 <label class="small" for="wemail">Email Address</label><input id="wemail" placeholder="Email Address" autocomplete="email" oninput="updateTier1();fillActionNetwork()">
 <label class="small" for="waddr">Street Address</label><input id="waddr" oninput="updateLetter();fillActionNetwork()" placeholder="Street Address" autocomplete="street-address">
+<label class="small" for="wzip">Zip Code</label><input id="wzip" placeholder="Zip Code" inputmode="numeric" autocomplete="postal-code" oninput="zipChanged();fillActionNetwork()">
 <label class="small" for="wcity">City</label><input id="wcity" oninput="cityTyped();fillActionNetwork()" placeholder="City (fills in from Zip Code)" autocomplete="address-level2">
 <label class="small" for="wstate">State</label><select id="wstate" onchange="stateTyped();fillActionNetwork()" aria-label="State"></select>
-<label class="small" for="wzip">Zip Code</label><input id="wzip" placeholder="Zip Code" inputmode="numeric" autocomplete="postal-code" oninput="zipChanged();fillActionNetwork()">
 <label class="small" for="wlocality">County or city (optional)</label><input id="wlocality" oninput="updateLetter()" placeholder="County or city (optional)">
 <div id="districtpickers" style="display:none"><label class="small">Your local district (please pick yours — we never guess your district from ZIP alone):
 <select id="wdist" onchange="render()"></select></label>
@@ -35,7 +35,7 @@
 </div>
 <div class="card" id="tier1" style="border:2px solid #1b2a4a"><h2>Step 1 — One click: President, Vice President, Congress and state officials</h2>
 <p>These offices mostly have no public email address, so MAPAC uses <strong>Action Network</strong> for them: one form delivers your letter to the <strong>President, Vice President, your U.S. Representative, your U.S. Senators, your governor, and state-level officials</strong> for your address.</p>
-<p class="small">Your First Name, Last Name, Email Address, Street Address, City, State, and Zip Code from above copy down exactly into the matching fields of the Action Network form. After you enter your name and address there, the letter appears — check it and send. Please check them there before sending — if any field is blank there, re-enter it; Action Network needs your address to match you to your officials.</p>
+<p class="small">Your First Name, Last Name, Email Address, Street Address, City, and Zip Code from above copy down exactly into the matching fields of the Action Network form. Action Network has no State field — it reads your state from your Zip Code. After you enter your name and address there, the letter appears — check it and send. Please check them there before sending — if any field is blank there, re-enter it; Action Network needs your address to match you to your officials.</p>
 <div id="an-embed"></div>
 <button class="btn" id="an-btn" onclick="openActionNetwork()">Write to federal &amp; state officials — one click</button>
 <p class="small" id="an-note"></p></div>
