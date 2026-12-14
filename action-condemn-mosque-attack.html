@@ -17,12 +17,15 @@
 <h1>A domestic terrorist attack on a mosque during Friday prayers. Ask every official who represents you to condemn it by name — and to help prevent the next one.</h1>
 <p>On Friday, December 11, 2026, the Milwaukee Islamic Dawah Center was attacked during Friday prayers. David (Dawud) Alston, 21, a volunteer security guard, was killed protecting worshippers, and Antonio McGee was wounded. Officials have named it plainly — a targeted, domestic terrorist attack on a house of worship — and <strong>MAPAC believes the same</strong>. Enter your address below and ask every official who represents you to condemn it by name, say what they will do to help prevent the next one, and put their position on the record.</p>
 <div class="card"><h2>Enter your address</h2>
-<p class="small">Enter your name, street address, and ZIP first — city and state fill in automatically from your ZIP. You can correct them if needed; anything you type yourself will not be overwritten.</p>
-<input id="wname" oninput="updateLetter()" placeholder="Your full name" autocomplete="name"><input id="waddr" oninput="updateLetter()" placeholder="Street address" autocomplete="street-address">
-<input id="wzip" placeholder="ZIP code" inputmode="numeric" autocomplete="postal-code" oninput="zipChanged()">
-<input id="wcity" oninput="cityTyped()" placeholder="City (fills in from ZIP)" autocomplete="address-level2">
-<select id="wstate" onchange="stateTyped()" aria-label="State"></select><input id="wlocality" oninput="updateLetter()" placeholder="County or city (optional)">
-<input id="wemail" placeholder="Your email" autocomplete="email" oninput="updateTier1()">
+<p class="small">Enter your First Name, Last Name, Email Address, Street Address, and Zip Code first — City and State fill in automatically from your Zip Code, exactly as on the Action Network form below. You can correct them if needed; anything you type yourself will not be overwritten.</p>
+<label class="small" for="wfirst">First Name</label><input id="wfirst" oninput="updateLetter();fillActionNetwork()" placeholder="First Name" autocomplete="given-name">
+<label class="small" for="wlast">Last Name</label><input id="wlast" oninput="updateLetter();fillActionNetwork()" placeholder="Last Name" autocomplete="family-name">
+<label class="small" for="wemail">Email Address</label><input id="wemail" placeholder="Email Address" autocomplete="email" oninput="updateTier1();fillActionNetwork()">
+<label class="small" for="waddr">Street Address</label><input id="waddr" oninput="updateLetter();fillActionNetwork()" placeholder="Street Address" autocomplete="street-address">
+<label class="small" for="wcity">City</label><input id="wcity" oninput="cityTyped();fillActionNetwork()" placeholder="City (fills in from Zip Code)" autocomplete="address-level2">
+<label class="small" for="wstate">State</label><select id="wstate" onchange="stateTyped();fillActionNetwork()" aria-label="State"></select>
+<label class="small" for="wzip">Zip Code</label><input id="wzip" placeholder="Zip Code" inputmode="numeric" autocomplete="postal-code" oninput="zipChanged();fillActionNetwork()">
+<label class="small" for="wlocality">County or city (optional)</label><input id="wlocality" oninput="updateLetter()" placeholder="County or city (optional)">
 <div id="districtpickers" style="display:none"><label class="small">Your local district (please pick yours — we never guess your district from ZIP alone):
 <select id="wdist" onchange="render()"></select></label>
 <label class="small">Your state legislative district (if your ZIP is split — pick yours; if unsure, check your voter registration):
@@ -32,7 +35,7 @@
 </div>
 <div class="card" id="tier1" style="border:2px solid #1b2a4a"><h2>Step 1 — One click: President, Vice President, Congress and state officials</h2>
 <p>These offices mostly have no public email address, so MAPAC uses <strong>Action Network</strong> for them: one form delivers your letter to the <strong>President, Vice President, your U.S. Representative, your U.S. Senators, your governor, and state-level officials</strong> for your address.</p>
-<p class="small">Your name, email, street address, city, state, and ZIP from above are carried into the Action Network form. After you enter your name and address there, the letter appears — check it and send. Please check them there before sending — if any field is blank there, re-enter it; Action Network needs your address to match you to your officials.</p>
+<p class="small">Your First Name, Last Name, Email Address, Street Address, City, State, and Zip Code from above copy down exactly into the matching fields of the Action Network form. After you enter your name and address there, the letter appears — check it and send. Please check them there before sending — if any field is blank there, re-enter it; Action Network needs your address to match you to your officials.</p>
 <div id="an-embed"></div>
 <button class="btn" id="an-btn" onclick="openActionNetwork()">Write to federal &amp; state officials — one click</button>
 <p class="small" id="an-note"></p></div>
@@ -83,6 +86,8 @@ post('page_view',{});
    districts, legislativeDistricts, and verified officials (name, title, rank, district,
    email, phone, mailing_address, website, contact_form_url, socials). Never invent officials. */
 const STATES={"Alabama": "Alabamian", "Alaska": "Alaskan", "Arizona": "Arizonan", "Arkansas": "Arkansan", "California": "Californian", "Colorado": "Coloradan", "Connecticut": "Connecticuter", "Delaware": "Delawarean", "District of Columbia": "Washingtonian", "Florida": "Floridian", "Georgia": "Georgian", "Hawaii": "Hawaii resident", "Idaho": "Idahoan", "Illinois": "Illinoisan", "Indiana": "Hoosier", "Iowa": "Iowan", "Kansas": "Kansan", "Kentucky": "Kentuckian", "Louisiana": "Louisianan", "Maine": "Mainer", "Maryland": "Marylander", "Massachusetts": "Massachusetts resident", "Michigan": "Michigander", "Minnesota": "Minnesotan", "Mississippi": "Mississippian", "Missouri": "Missourian", "Montana": "Montanan", "Nebraska": "Nebraskan", "Nevada": "Nevadan", "New Hampshire": "New Hampshirite", "New Jersey": "New Jerseyan", "New Mexico": "New Mexican", "New York": "New Yorker", "North Carolina": "North Carolinian", "North Dakota": "North Dakotan", "Ohio": "Ohioan", "Oklahoma": "Oklahoman", "Oregon": "Oregonian", "Pennsylvania": "Pennsylvanian", "Rhode Island": "Rhode Islander", "South Carolina": "South Carolinian", "South Dakota": "South Dakotan", "Tennessee": "Tennessean", "Texas": "Texan", "Utah": "Utahn", "Vermont": "Vermonter", "Virginia": "Virginian", "Washington": "Washingtonian", "West Virginia": "West Virginian", "Wisconsin": "Wisconsinite", "Wyoming": "Wyomingite"};
+
+const STATE_ABBR={"Alabama":"AL","Alaska":"AK","Arizona":"AZ","Arkansas":"AR","California":"CA","Colorado":"CO","Connecticut":"CT","Delaware":"DE","District of Columbia":"DC","Florida":"FL","Georgia":"GA","Hawaii":"HI","Idaho":"ID","Illinois":"IL","Indiana":"IN","Iowa":"IA","Kansas":"KS","Kentucky":"KY","Louisiana":"LA","Maine":"ME","Maryland":"MD","Massachusetts":"MA","Michigan":"MI","Minnesota":"MN","Mississippi":"MS","Missouri":"MO","Montana":"MT","Nebraska":"NE","Nevada":"NV","New Hampshire":"NH","New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND","Ohio":"OH","Oklahoma":"OK","Oregon":"OR","Pennsylvania":"PA","Rhode Island":"RI","South Carolina":"SC","South Dakota":"SD","Tennessee":"TN","Texas":"TX","Utah":"UT","Vermont":"VT","Virginia":"VA","Washington":"WA","West Virginia":"WV","Wisconsin":"WI","Wyoming":"WY"};
 const ZIP_RANGES=[["005", "063", "New York"], ["064", "069", "Connecticut"], ["070", "089", "New Jersey"], ["100", "149", "New York"], ["150", "196", "Pennsylvania"], ["197", "199", "Delaware"], ["200", "205", "District of Columbia"], ["206", "219", "Maryland"], ["220", "246", "Virginia"], ["247", "268", "West Virginia"], ["270", "289", "North Carolina"], ["290", "299", "South Carolina"], ["300", "319", "Georgia"], ["320", "349", "Florida"], ["350", "369", "Alabama"], ["370", "385", "Tennessee"], ["386", "397", "Mississippi"], ["400", "427", "Kentucky"], ["430", "459", "Ohio"], ["460", "479", "Indiana"], ["480", "499", "Michigan"], ["500", "528", "Iowa"], ["530", "549", "Wisconsin"], ["550", "567", "Minnesota"], ["570", "577", "South Dakota"], ["580", "588", "North Dakota"], ["590", "599", "Montana"], ["600", "629", "Illinois"], ["630", "658", "Missouri"], ["660", "679", "Kansas"], ["680", "693", "Nebraska"], ["700", "714", "Louisiana"], ["716", "729", "Arkansas"], ["730", "749", "Oklahoma"], ["750", "799", "Texas"], ["800", "816", "Colorado"], ["820", "831", "Wyoming"], ["832", "838", "Idaho"], ["840", "847", "Utah"], ["850", "865", "Arizona"], ["870", "884", "New Mexico"], ["889", "898", "Nevada"], ["900", "961", "California"], ["967", "968", "Hawaii"], ["970", "979", "Oregon"], ["980", "994", "Washington"], ["995", "999", "Alaska"], ["010", "027", "Massachusetts"], ["028", "029", "Rhode Island"], ["030", "038", "New Hampshire"], ["039", "049", "Maine"], ["050", "059", "Vermont"]];
 (function(){const sel=document.getElementById('wstate');sel.innerHTML='<option value="">State</option>'+Object.keys(STATES).map(x=>'<option>'+x+'</option>').join('');})();
 let cityHandTyped=false,stateHandTyped=false;
@@ -129,7 +134,7 @@ const POSTS=[
 {kind:'long',label:'Long post 2 — for Facebook / Instagram / WhatsApp',text:"Muslim families in {locality} attend mosques, send their children to school, work, and serve this community. After the domestic terrorist attack on the Milwaukee Islamic Dawah Center during Friday prayers — where David (Dawud) Alston, 21, was killed protecting worshippers — families here look to their public officials for a clear statement that this violence is condemned and that every house of worship in our community will be protected.\n\nOfficials have named it plainly: a targeted attack on the Muslim community, and terrorism. I respectfully ask every official who represents me, elected or appointed, to name it the same way: condemn this domestic terrorist attack by name, say what you will do within your office's authority to help prevent the next one, and put your position on the record.\n\nOne standard for every community, every house of worship, and every actor. Thank you for your time and your service to our community. — {writer_name}, {writer_city}, {writer_state}"},
 {kind:'long',label:'Long post 3 — share / WhatsApp version',text:"Please take a few minutes to write to every official who represents you.\n\nKey points:\n• December 11, 2026: the Milwaukee Islamic Dawah Center was attacked during Friday prayers. David (Dawud) Alston, 21, was killed protecting worshippers; Antonio McGee was wounded.\n• Officials have named it a targeted attack and terrorism. We share their view: a domestic terrorist attack on a house of worship.\n• One standard for every community and every house of worship, of any faith.\n• Ask each official to condemn it by name, say what they will do to help prevent the next one, and reply with their position.\n\nI have written as a {demonym} from {writer_city}. Please do the same, and share this so your officials hear from you too. — {writer_name}"}];
 function vals(){const state=document.getElementById('wstate').value||'your state';const demonym=STATES[state]||'resident of '+state;const city=document.getElementById('wcity').value||'your city';const locInput=(document.getElementById('wlocality').value||'').trim();
- return {writer_name:document.getElementById('wname').value||'Your Name',writer_address:(document.getElementById('waddr').value||'').trim(),writer_zip:(document.getElementById('wzip').value||'').trim(),writer_city:city,writer_state:state,demonym,locality:(CURRENT_DATASET?CURRENT_DATASET.county:(locInput||city))};}
+ return {writer_name:((document.getElementById('wfirst').value||'').trim()+' '+(document.getElementById('wlast').value||'').trim()).trim()||'Your Name',writer_address:(document.getElementById('waddr').value||'').trim(),writer_zip:(document.getElementById('wzip').value||'').trim(),writer_city:city,writer_state:state,demonym,locality:(CURRENT_DATASET?CURRENT_DATASET.county:(locInput||city))};}
 function fill(t,o){const v=vals();let s=t;for(const k in v)s=s.split('{'+k+'}').join(v[k]);
  if(o){s=s.split('{official_title}').join(o.title).split('{official_name}').join(o.name);}
  return s;}
@@ -222,7 +227,7 @@ function updateQueueUI(){const st=document.getElementById('queuestatus');const b
  btn.textContent=done?('Start again — send '+list.length+' emails one by one')
   :(QIDX===0?('Send emails one by one ('+list.length+' emails)')
   :('Next email ('+(QIDX+1)+' of '+list.length+') — '+list[QIDX].name));}
-function sendNextEmail(){if(!document.getElementById('wname').value.trim()||!document.getElementById('waddr').value.trim()){if(!confirm('Your name or street address is blank, so the letter signature will be incomplete. Go back and fill in Step 1, or tap OK to send anyway.'))return;}
+function sendNextEmail(){if(!document.getElementById('wfirst').value.trim()||!document.getElementById('wlast').value.trim()||!document.getElementById('waddr').value.trim()){if(!confirm('Your name or street address is blank, so the letter signature will be incomplete. Go back and fill in Step 1, or tap OK to send anyway.'))return;}
  if(!QUEUE.length||QIDX>=QUEUE.length){QUEUE=queueList();QIDX=0;SENT=new Set();}
  if(!QUEUE.length){alert('None of the selected officials has a public email. Select at least one official with email, or use the contact forms and phone buttons on their cards.');return;}
  const o=QUEUE[QIDX];const bcc=document.getElementById('copytoggle').checked;
@@ -246,15 +251,14 @@ function renderCallPost(){const sel=selected();
   +withSoc.map(o=>'<div class="small">'+esc(o.title)+' '+esc(o.name)+'</div>'+directBtns(o)).join('');}}
 function isTier1(o){return (o.rank||14)>=7;}
 function actionNetworkLink(){if(!ACTION_NETWORK_URL)return '';
- const v=vals();const name=(document.getElementById('wname').value||'').trim();
- const parts=name.split(/\s+/);const first=parts[0]||'';const last=parts.slice(1).join(' ');
- const stateAbbr=({"Virginia":"VA","Maryland":"MD","District of Columbia":"DC"})[v.writer_state]||v.writer_state;
+ const v=vals();const first=(document.getElementById('wfirst').value||'').trim();const last=(document.getElementById('wlast').value||'').trim();
+ const stateAbbr=STATE_ABBR[v.writer_state]||v.writer_state;
  const q=new URLSearchParams();
  const set=(k,val)=>{if(val)q.set(k,val);};
  set('delivery[first_name]',first);set('delivery[last_name]',last);
  set('delivery[email]',(document.getElementById('wemail').value||'').trim());
  set('delivery[street]',v.writer_address);set('delivery[city]',v.writer_city==='your city'?'':v.writer_city);
- set('delivery[zip_code]',v.writer_zip);
+ set('delivery[zip_code]',v.writer_zip);set('delivery[state]',stateAbbr==='your state'?'':stateAbbr);
  set('source','mapac-mosque-alert');
  return ACTION_NETWORK_URL+(ACTION_NETWORK_URL.includes('?')?'&':'?')+q.toString();}
 function updateTier1(){const btn=document.getElementById('an-btn');const note=document.getElementById('an-note');const emb=document.getElementById('an-embed');
@@ -267,13 +271,20 @@ function updateTier1(){const btn=document.getElementById('an-btn');const note=do
  else{btn.disabled=true;btn.style.opacity='.55';btn.textContent='Action Network link coming — Elias to provide';
    note.textContent='Tier 1 activates as soon as MAPAC adds the Action Network campaign link. Tier 2 local officials below work now.';}}
 
-function fillActionNetwork(){const v=vals();const name=(document.getElementById('wname').value||'').trim();const parts=name.split(/\s+/);
- const map={'delivery[first_name]':parts[0]||'','delivery[last_name]':parts.slice(1).join(' '),
- 'delivery[email]':(document.getElementById('wemail').value||'').trim(),'delivery[street]':v.writer_address,
- 'delivery[city]':v.writer_city==='your city'?'':v.writer_city,'delivery[zip_code]':v.writer_zip};
- Object.entries(map).forEach(([k,val])=>{if(!val)return;const el=document.querySelector('#an-embed [name="'+k+'"]');
-  if(el&&!el.value){el.value=val;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}});}
-setInterval(fillActionNetwork,1500);
+const AN_DIRTY=new Set();
+document.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('#an-embed')&&e.target.name)AN_DIRTY.add(e.target.name);},true);
+function fillActionNetwork(){const v=vals();
+ const map={'delivery[first_name]':(document.getElementById('wfirst').value||'').trim(),
+ 'delivery[last_name]':(document.getElementById('wlast').value||'').trim(),
+ 'delivery[email]':(document.getElementById('wemail').value||'').trim(),
+ 'delivery[street]':v.writer_address,
+ 'delivery[city]':v.writer_city==='your city'?'':v.writer_city,
+ 'delivery[state]':STATE_ABBR[v.writer_state]||'',
+ 'delivery[zip_code]':v.writer_zip};
+ Object.entries(map).forEach(([k,val])=>{if(!val||AN_DIRTY.has(k))return;
+  document.querySelectorAll('#an-embed [name="'+k+'"]').forEach(el=>{
+   if(el.value!==val){el.value=val;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}});});}
+setInterval(fillActionNetwork,800);
 function openActionNetwork(){if(!ACTION_NETWORK_URL)return;
  post('action_network_click',{locality:vals().locality,state:vals().writer_state});
  window.open(actionNetworkLink(),'_blank','noopener');}
