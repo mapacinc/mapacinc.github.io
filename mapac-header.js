@@ -157,6 +157,33 @@ gtag('js', new Date());
   }
 })();
 
+/* Voter Registration menu — single top-level item linking to
+   voter-registration.html (published Dec 14, 2026 at Elias's direction;
+   Virginia first, other states later). Injected by JS so the 5.4 MB
+   index.html never needs a push. Runs on any page that loads this file
+   and carries #mapacMenu. */
+(function () {
+  var menu = document.getElementById('mapacMenu');
+  if (!menu) return;
+  var list = menu.querySelector('ul');
+  if (!list || list.querySelector('.voter-reg-drop')) return;
+
+  var li = document.createElement('li');
+  li.className = 'voter-reg-drop';
+  li.innerHTML = '<a href="voter-registration.html">Voter Registration</a>';
+  // Place it after "Virginia Election 2027", before "Take Action".
+  var anchor = null;
+  for (var i = 0; i < list.children.length; i++) {
+    var a = list.children[i].querySelector('a');
+    if (a && /take-action\.html/i.test(a.getAttribute('href') || '')) { anchor = list.children[i]; break; }
+  }
+  if (anchor) list.insertBefore(li, anchor); else list.appendChild(li);
+
+  if (/voter-registration/i.test(window.location.pathname)) {
+    li.querySelector('a').classList.add('active');
+  }
+})();
+
 /* Dec 8, 2026 — homepage cleanup (Elias): remove the outdated 2026 Election
    Results Summary block (#homeSummary — the CAIR California roundup of how
    Muslim candidates did in the 2026 midterms, at the top of the home page)
