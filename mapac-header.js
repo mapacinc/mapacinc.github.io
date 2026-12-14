@@ -198,3 +198,25 @@ gtag('js', new Date());
   var donateBtn = document.querySelector('a.mapac-cta');
   if (donateBtn) donateBtn.remove(); /* Dec 9, 2026 — Block the Bombs action alert (approved by Elias): replace the Van Hollen spotlight at the top of the homepage with the Block the Bombs alert, and remove the Van Hollen campaign block from the top of the homepage. Done here, not in index.html: index.html is 5.4 MB and the push tool rejects it (HTTP 413). mapac-header.js is loaded by index.html only. */ (function () { function swapBombs() { var home = document.getElementById('home'); if (!home) return; var voice = document.getElementById('homeVoice'); if (voice) voice.remove(); var compare = document.querySelector('.home-compare'); if (compare) compare.remove(); var campaign = document.querySelector('.home-campaign'); if (campaign) campaign.remove(); if (document.getElementById('homeBombs')) return; home.insertAdjacentHTML('afterbegin', '<section class="home-voice" id="homeBombs" aria-labelledby="home-bombs-title">' + '<div class="cmp-cta voice-pulse">' + '<h3 id="home-bombs-title">BLOCK THE BOMBS ACT</h3>' + '<p>The Block the Bombs Act (H.R. 3565) ends on January 3, 2027 — all 83 cosponsors must sign on again when it is reintroduced. Ask your Representative to sign on again.</p>' + '<div class="actions" style="justify-content:center;margin-top:14px">' + '<a class="btn voice-btn" href="action-block-the-bombs.html">Take action &rarr;</a></div>' + '<p style="margin:12px 0 0;font-size:14px">83 cosponsors as of December 9, 2026 &middot; <a href="action-block-the-bombs.html">See the full campaign</a></p>' + '</div></section>'); } swapBombs(); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swapBombs); })();
 })();
+
+/* Dec 14, 2026 — Mosque-attack action alert (Elias review-approved publish step):
+   insert mosque alert banner at the very top of the homepage, ABOVE the
+   Block the Bombs banner (homeBombs), which stays underneath unchanged.
+   Client-side here because index.html is 5.4 MB / HTTP 413. */
+(function () {
+  function addMosque() {
+    var home = document.getElementById('home');
+    if (!home || document.getElementById('homeMosque')) return;
+    home.insertAdjacentHTML('afterbegin',
+      '<section class="home-voice" id="homeMosque" aria-labelledby="home-mosque-title">' +
+      '<div class="cmp-cta voice-pulse">' +
+      '<h3 id="home-mosque-title">ACTION ALERT: CONDEMN THE MOSQUE ATTACK</h3>' +
+      '<p>A domestic terrorist attack on a mosque during Friday prayers — David (Dawud) Alston, 21, was killed protecting worshippers in Milwaukee on December 11. Ask every official who represents you to condemn it by name and say what they will do to prevent the next one.</p>' +
+      '<div class="actions" style="justify-content:center;margin-top:14px">' +
+      '<a class="btn voice-btn" href="action-condemn-mosque-attack.html">Take action &rarr;</a></div>' +
+      '<p style="margin:12px 0 0;font-size:14px">One click for President, Congress and state officials &middot; local officials individually</p>' +
+      '</div></section>');
+  }
+  addMosque();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addMosque);
+})();
