@@ -47,27 +47,29 @@
 </header><main id="main">
 <section class="topsection"><h1>A domestic terrorist attack on a mosque during Friday prayers. Ask every official who represents you to condemn it by name — and to help prevent the next one.</h1>
 <div class="card"><h2>Enter your address</h2>
-<p class="small">Enter your First Name, Last Name, Email Address, Street Address, and Zip Code first — City and State fill in automatically from your Zip Code, exactly as on the Action Network form below. You can correct them if needed; anything you type yourself will not be overwritten.</p>
+<p class="small">Enter your First Name, Last Name, Email Address, Phone Number (optional), Street Address, and Zip Code first — City and State fill in automatically from your Zip Code, exactly as on the Action Network form below. You can correct them if needed; anything you type yourself will not be overwritten.</p>
 <label class="small" for="wfirst">First Name</label><input id="wfirst" oninput="updateLetter();fillActionNetwork()" placeholder="First Name" autocomplete="given-name">
 <label class="small" for="wlast">Last Name</label><input id="wlast" oninput="updateLetter();fillActionNetwork()" placeholder="Last Name" autocomplete="family-name">
 <label class="small" for="wemail">Email Address</label><input id="wemail" placeholder="Email Address" autocomplete="email" oninput="updateTier1();fillActionNetwork()">
+<label class="small" for="wphone">Phone Number (optional)</label><input id="wphone" type="tel" placeholder="Phone Number (optional)" autocomplete="tel" inputmode="tel" oninput="phoneChanged()">
 <label class="small" for="waddr">Street Address</label><input id="waddr" oninput="updateLetter();fillActionNetwork();scheduleLookup();step2GateChanged()" placeholder="Street Address" autocomplete="street-address">
 <label class="small" for="wzip">Zip Code</label><input id="wzip" placeholder="Zip Code" inputmode="numeric" autocomplete="postal-code" oninput="zipChanged();fillActionNetwork();step2GateChanged()">
 <label class="small" for="wcity">City</label><input id="wcity" oninput="cityTyped();fillActionNetwork();scheduleLookup()" placeholder="City (fills in from Zip Code)" autocomplete="address-level2">
 <label class="small" for="wstate">State</label><select id="wstate" onchange="stateTyped();fillActionNetwork();scheduleLookup()" aria-label="State"></select>
 <button class="btn" onclick="lookupAndRender()">Show my officials</button>
-<label class="small"><input type="checkbox" id="consent" style="width:auto" checked onchange="consentChanged()"> Send MAPAC a copy of my name and address when I look up my officials, so MAPAC can follow up and count supporters. (Optional — untick if you do not want to share; for follow-up only.)</label>
+<label class="small"><input type="checkbox" id="consent" style="width:auto" checked onchange="consentChanged()"> Send MAPAC a copy of my name, email, phone number, and address when I look up my officials, so MAPAC can follow up and count supporters. (Optional — untick if you do not want to share; for follow-up only.)</label>
 </div>
 </section>
 <div class="card" id="tier1" style="border:2px solid #1b2a4a"><h2>Step 1 — One click: President, Vice President, Congress and state officials</h2>
 <p>These offices mostly have no public email address, so MAPAC uses <strong>Action Network</strong> for them: one form delivers your letter to the <strong>President, Vice President, your U.S. Representative, your U.S. Senators, your governor, and state-level officials</strong> for your address.</p>
-<p class="small"><strong>The Action Network form is open below with all of its fields.</strong> As you enter your information in the top section, this form updates automatically — First Name, Last Name, Email Address, Street Address, City, and Zip Code copy down exactly into the matching fields as you type. Action Network has no State field — it reads your state from your Zip Code. Check the fields and the letter, then send; Action Network needs your address to match you to your officials.</p>
+<p class="small"><strong>The Action Network form is open below with all of its fields.</strong> As you enter your information in the top section, this form updates automatically — First Name, Last Name, Email Address, Phone Number, Street Address, City, and Zip Code copy down exactly into the matching fields as you type. Action Network has no State field — it reads your state from your Zip Code. Check the fields and the letter, then send; Action Network needs your address to match you to your officials.</p>
 <form id="an-native" aria-label="Action Network form" onsubmit="event.preventDefault();submitActionNetwork()">
 <p class="small" style="margin-top:0"><strong>Action Network form</strong> — all fields open. Your information from the top section fills in here automatically as you type.</p>
 <div class="an-grid">
 <div><label for="anfirst">First Name</label><input id="anfirst" placeholder="First Name" autocomplete="given-name" oninput="nativeToTop('anfirst','wfirst')"></div>
 <div><label for="anlast">Last Name</label><input id="anlast" placeholder="Last Name" autocomplete="family-name" oninput="nativeToTop('anlast','wlast')"></div>
 <div><label for="anemail">Email Address</label><input id="anemail" type="email" placeholder="Email Address" autocomplete="email" oninput="nativeToTop('anemail','wemail')"></div>
+<div><label for="anphone">Phone Number (optional)</label><input id="anphone" type="tel" placeholder="Phone Number (optional)" autocomplete="tel" inputmode="tel" oninput="nativeToTop('anphone','wphone')"></div>
 <div><label for="anaddr">Street Address</label><input id="anaddr" placeholder="Street Address" autocomplete="street-address" oninput="nativeToTop('anaddr','waddr')"></div>
 <div><label for="ancity">City</label><input id="ancity" placeholder="City" autocomplete="address-level2" oninput="nativeToTop('ancity','wcity')"></div>
 <div><label for="anzip">Zip Code</label><input id="anzip" placeholder="Zip Code" inputmode="numeric" autocomplete="postal-code" oninput="nativeToTop('anzip','wzip')"></div>
@@ -126,7 +128,7 @@
 <div class="card"><h2>Call your officials</h2><div id="calllist"></div><div id="callscript"></div><button class="btn alt" onclick="copyText('callscript',true)">Copy call script</button>
 <p class="small">Tap-to-call numbers are on each official card above. After your call, tell MAPAC who you called and what they said: WhatsApp (202) 495-1663 or info@mapac.org.</p></div>
 <div class="card"><h2>Post to your officials</h2><p class="small">Ready copy-paste posts. Tapping an official's Instagram, X, Facebook, Threads, or Bluesky button above automatically copies a post addressed to that official — then just paste it there. A website or contact-form button copies your letter to paste into the form. Or copy a post below — short posts for X, long posts for Facebook, Instagram (copy and paste), and WhatsApp — or use a share button. Then send MAPAC your post link or a screenshot — WhatsApp (202) 495-1663 or info@mapac.org — so your action is counted.</p><div id="postlist"></div><div id="posts"></div></div>
-<div class="card"><h2>Privacy</h2><p class="small"><strong>Privacy statement:</strong> This page is for advocacy purposes. By sharing your information with MAPAC, you consent to MAPAC using it to count how many people are taking action, to follow up on this action, and to contact you about future information and future actions. MAPAC will use your information for these advocacy purposes only — it will not sell your information or share it with outside parties for their own use. Anonymous action counts (page views, lookups, email/call/post clicks) are recorded automatically; your name and address are shared with MAPAC only if the box above is checked — it is checked by default, so untick it if you do not want to share. When it is checked, your name and address are sent to MAPAC when your address lookup completes. You may opt out of future contact at any time by emailing info@mapac.org. This page cannot send email silently. Buttons below open your own email app, phone, or social app — you check and send. Nothing is posted automatically.</p></div>
+<div class="card"><h2>Privacy</h2><p class="small"><strong>Privacy statement:</strong> This page is for advocacy purposes. By sharing your information with MAPAC, you consent to MAPAC using it to count how many people are taking action, to follow up on this action, and to contact you about future information and future actions. MAPAC will use your information for these advocacy purposes only — it will not sell your information or share it with outside parties for their own use. Anonymous action counts (page views, lookups, email/call/post clicks) are recorded automatically; your name, email, phone number, and address are shared with MAPAC only if the box above is checked — it is checked by default, so untick it if you do not want to share. When it is checked, your name, email, phone number, and address are sent to MAPAC when your address lookup completes. You may opt out of future contact at any time by emailing info@mapac.org. This page cannot send email silently. Buttons below open your own email app, phone, or social app — you check and send. Nothing is posted automatically.</p></div>
 <p class="small">MAPAC is a nonpartisan political action committee for Muslim Americans — it does not belong to or favor any party; we back candidates on their record and issues. Paid for by MAPAC. Not authorized by any candidate or candidate's committee.</p>
 </main><div id="toast" role="status" aria-live="polite"></div><footer>mapac.org · info@mapac.org · (202) 495-1663 · <a style="color:#c9a227" href="https://wa.me/12024951663">WhatsApp</a></footer>
 <script>
@@ -150,7 +152,7 @@ function supporterRecord(trigger){
  const pick=id=>{const el=document.getElementById(id);return el?el.value:'';};
  return {trigger:trigger||'address_lookup',
   first_name:first,last_name:last,name:(first+' '+last).trim(),
-  email:g('wemail').trim(),street_address:g('waddr').trim(),
+  email:g('wemail').trim(),phone:g('wphone').trim(),phone_number:g('wphone').trim(),street_address:g('waddr').trim(),
   city:g('wcity').trim(),state:g('wstate'),zip:g('wzip').trim(),
   locality:(typeof LOOKUP!=='undefined'&&LOOKUP.county)||(CURRENT_DATASET?CURRENT_DATASET.county:''),
   county:(typeof LOOKUP!=='undefined'&&LOOKUP.county)||'',
@@ -163,11 +165,15 @@ function collectSupporter(trigger){
  if(!box||!box.checked)return false;
  const rec=supporterRecord(trigger);
  if(!rec.street_address||!/^\d{5}$/.test(rec.zip))return false;
- const key=JSON.stringify([rec.name,rec.email,rec.street_address,rec.city,rec.state,rec.zip,rec.local_district,rec.house_district,rec.senate_district,rec.congressional_district]);
+ const key=JSON.stringify([rec.name,rec.email,rec.phone,rec.street_address,rec.city,rec.state,rec.zip,rec.local_district,rec.house_district,rec.senate_district,rec.congressional_district]);
  if(key===SUPPORTER_SENT_KEY)return false;
  SUPPORTER_SENT_KEY=key;
  post('supporter',rec,true);
  return true;}
+let PHONE_COLLECT_TIMER=null;
+function phoneChanged(){fillActionNetwork();
+ if(PHONE_COLLECT_TIMER)clearTimeout(PHONE_COLLECT_TIMER);
+ PHONE_COLLECT_TIMER=setTimeout(()=>{if(typeof LOOKUP!=='undefined'&&(LOOKUP.status==='matched'||LOOKUP.status==='manual'))collectSupporter('phone_updated');},1200);}
 function consentChanged(){
  if(document.getElementById('consent').checked&&typeof LOOKUP!=='undefined'&&(LOOKUP.status==='matched'||LOOKUP.status==='manual'))collectSupporter('consent_checked');}
 /* Generic jurisdiction system: officials are data, keyed by state + county/city.
@@ -422,7 +428,7 @@ function updateTier1(){const note=document.getElementById('an-note');
    cleared. MutationObserver catches the widget loading asynchronously. */
 const AN_TOP_TOUCHED=new Set();
 [['wfirst','delivery[first_name]'],['wlast','delivery[last_name]'],['wemail','delivery[email]'],
- ['waddr','delivery[street]'],['wcity','delivery[city]'],['wstate','delivery[state]'],['wzip','delivery[zip_code]']
+ ['wphone','delivery[phone_number]'],['waddr','delivery[street]'],['wcity','delivery[city]'],['wstate','delivery[state]'],['wzip','delivery[zip_code]']
 ].forEach(([id,key])=>{const el=document.getElementById(id);
  if(el)el.addEventListener('input',()=>{AN_TOP_TOUCHED.add(key);
   if(id==='wzip'){AN_TOP_TOUCHED.add('delivery[city]');AN_TOP_TOUCHED.add('delivery[state]');}
@@ -435,14 +441,20 @@ function fillActionNetwork(){syncNativeForm();const v=vals();
  const map={'delivery[first_name]':(document.getElementById('wfirst').value||'').trim(),
  'delivery[last_name]':(document.getElementById('wlast').value||'').trim(),
  'delivery[email]':(document.getElementById('wemail').value||'').trim(),
+ 'delivery[phone_number]':(document.getElementById('wphone').value||'').trim(),
+ 'delivery[phone]':(document.getElementById('wphone').value||'').trim(),
+ 'delivery[mobile_number]':(document.getElementById('wphone').value||'').trim(),
+ 'person[phone_number]':(document.getElementById('wphone').value||'').trim(),
  'delivery[street]':v.writer_address,
  'delivery[city]':v.writer_city==='your city'?'':v.writer_city,
  'delivery[state]':STATE_ABBR[v.writer_state]||'',
  'delivery[zip_code]':v.writer_zip};
  openActionNetworkFields();
- Object.entries(map).forEach(([k,val])=>{if(!AN_TOP_TOUCHED.has(k))return;
+ Object.entries(map).forEach(([k,val])=>{if(!AN_TOP_TOUCHED.has(k)&&!(k.includes('phone')&&AN_TOP_TOUCHED.has('delivery[phone_number]')))return;
   document.querySelectorAll('#an-embed [name="'+k+'"]').forEach(el=>{
-   if(el.value!==val){el.value=val;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}});});}
+   if(el.value!==val){el.value=val;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}});});
+ if(AN_TOP_TOUCHED.has('delivery[phone_number]')){const ph=(document.getElementById('wphone').value||'').trim();
+  document.querySelectorAll('#an-embed input[type="tel"]').forEach(el=>{if(el.value!==ph){el.value=ph;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}});}}
 const anEmbedEl=document.getElementById('an-embed');
 if(anEmbedEl&&window.MutationObserver){new window.MutationObserver(()=>fillActionNetwork())
  .observe(anEmbedEl,{childList:true,subtree:true});}
@@ -453,13 +465,12 @@ setInterval(fillActionNetwork,800); /* fallback if observer/widget timing differ
    (e.g. preview). When the real Action Network widget loads, it replaces
    the native fields and remains the only submission path. */
 const AN_NATIVE=[['anfirst','wfirst','delivery[first_name]'],['anlast','wlast','delivery[last_name]'],
- ['anemail','wemail','delivery[email]'],['anaddr','waddr','delivery[street]'],
+ ['anemail','wemail','delivery[email]'],['anphone','wphone','delivery[phone_number]'],['anaddr','waddr','delivery[street]'],
  ['ancity','wcity','delivery[city]'],['anzip','wzip','delivery[zip_code]']];
 function anWidgetLoaded(){return !!document.querySelector('#an-embed form input, #an-embed form textarea');}
 function syncNativeForm(){
  const nat=document.getElementById('an-native');if(!nat)return;
- if(anWidgetLoaded()){nat.style.display='none';return;}
- nat.style.display='';
+ nat.style.display=anWidgetLoaded()?'none':''; /* keep syncing values even when widget replaces native form */
  AN_NATIVE.forEach(([nid,wid,key])=>{const n=document.getElementById(nid),w=document.getElementById(wid);
   if(n&&w&&AN_TOP_TOUCHED.has(key)&&document.activeElement!==n&&n.value!==w.value)n.value=w.value;});
  const lt=document.getElementById('anletter');
@@ -468,7 +479,7 @@ function nativeToTop(nid,wid){const n=document.getElementById(nid),w=document.ge
  if(!n||!w)return;w.value=n.value;
  AN_NATIVE.forEach(([a,b,key])=>{if(b===wid)AN_TOP_TOUCHED.add(key);});
  if(wid==='wzip'){AN_TOP_TOUCHED.add('delivery[city]');AN_TOP_TOUCHED.add('delivery[state]');zipChanged();}
- updateLetter();fillActionNetwork();}
+ updateLetter();fillActionNetwork();if(wid==='wphone')phoneChanged();}
 function submitActionNetwork(){
  AN_NATIVE.forEach(([nid,wid,key])=>{const n=document.getElementById(nid),w=document.getElementById(wid);
   if(n&&w&&n.value)w.value=n.value;AN_TOP_TOUCHED.add(key);});
