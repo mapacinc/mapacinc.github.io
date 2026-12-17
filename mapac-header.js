@@ -2,6 +2,7 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
+  gtag('config', 'G-2SSGW57KKN');
 (function () {
   var s = document.createElement('script');
   s.async = true;
