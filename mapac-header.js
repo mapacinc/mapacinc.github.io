@@ -221,3 +221,6 @@ gtag('js', new Date());
   addMosque();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addMosque);
 })();
+
+/* MAPAC social footer on homepage (index.html unpushable) */
+(function(){var s=document.createElement('script');s.src='mapac-social-footer.js';s.defer=true;document.body.appendChild(s);})();
