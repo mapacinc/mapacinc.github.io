@@ -1,4 +1,4 @@
-/* MAPAC social footer — verified handles Dec 17, 2026. LinkedIn held until page loads publicly; Telegram held until channel exists. */
+/* MAPAC social footer — verified handles Dec 17, 2026. LinkedIn held until page loads publicly. */
 (function () {
   if (document.getElementById('mapacSocialFooter')) return;
   var links = [
@@ -10,6 +10,7 @@
     ['TikTok', 'https://www.tiktok.com/@mapacorg'],
     ['Bluesky', 'https://bsky.app/profile/mapacorg.bsky.social'],
     ['UpScrolled', 'https://upscrolled.com/@MAPACorg'],
+    ['Telegram', 'https://t.me/MAPACorg'],
     ['WhatsApp', 'https://wa.me/12024951663']
   ];
   var bar = document.createElement('div');
