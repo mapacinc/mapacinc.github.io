@@ -2,6 +2,7 @@
 (function () {
   if (document.getElementById('mapacSocialFooter')) return;
   var links = [
+    ['Facebook', 'https://www.facebook.com/profile.php?id=61597876462322'],
     ['Instagram', 'https://www.instagram.com/mapacorg/'],
     ['Threads', 'https://www.threads.com/@mapacorg'],
     ['X', 'https://x.com/MAPACorg'],
