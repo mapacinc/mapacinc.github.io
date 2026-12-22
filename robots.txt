@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mapac.org/sitemap.xml

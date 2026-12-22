@@ -2,7 +2,6 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-  gtag('config', 'G-2SSGW57KKN');
 (function () {
   var s = document.createElement('script');
   s.async = true;
@@ -105,7 +104,7 @@ gtag('js', new Date());
       <tr>
         <th scope="row"><span class="cmp-ic">&#10017;</span>Israel aid</th>
         <td>Voted against the July 2025 resolutions of disapproval seeking to block specific arms transfers; said Gaza&rsquo;s humanitarian crisis was heartbreaking and unacceptable.</td>
-        <td>Has advocated conditions on U.S. military assistance and opposed transfers of offensive weapons while Israel violates international law; distinguish offensive from defensive aid. He voted for a $14 billion Israel security assistance package in February 2024.</td>
+        <td>Has advocated conditions on U.S. military assistance and opposed transfers of offensive weapons while Israel violates international law; distinguishing offensive from defensive aid. He voted for a $14 billion Israel security assistance package in February 2024.</td>
       </tr>
       <tr>
         <th scope="row"><span class="cmp-ic">&#128330;</span>Gaza</th>
@@ -197,7 +196,7 @@ gtag('js', new Date());
   var summary = document.getElementById('homeSummary');
   if (summary) summary.remove();
   var donateBtn = document.querySelector('a.mapac-cta');
-  if (donateBtn) donateBtn.remove(); /* Dec 9, 2026 — Block the Bombs action alert (approved by Elias): replace the Van Hollen spotlight at the top of the homepage with the Block the Bombs alert, and remove the Van Hollen campaign block from the top of the homepage. Done here, not in index.html: index.html is 5.4 MB and the push tool rejects it (HTTP 413). mapac-header.js is loaded by index.html only. */ (function () { function swapBombs() { var home = document.getElementById('home'); if (!home) return; var voice = document.getElementById('homeVoice'); if (voice) voice.remove(); var compare = document.querySelector('.home-compare'); if (compare) compare.remove(); var campaign = document.querySelector('.home-campaign'); if (campaign) campaign.remove(); if (document.getElementById('homeBombs')) return; home.insertAdjacentHTML('afterbegin', '<section class="home-voice" id="homeBombs" aria-labelledby="home-bombs-title">' + '<div class="cmp-cta voice-pulse">' + '<h3 id="home-bombs-title">BLOCK THE BOMBS ACT</h3>' + '<p>The Block the Bombs Act (H.R. 3565) ends on January 3, 2027 — all 83 cosponsors must sign on again when it is reintroduced. Ask your Representative to sign on again.</p>' + '<div class="actions" style="justify-content:center;margin-top:14px">' + '<a class="btn voice-btn" href="action-block-the-bombs.html">Take action &rarr;</a></div>' + '<p style="margin:12px 0 0;font-size:14px">83 cosponsors as of December 9, 2026 &middot; <a href="action-block-the-bombs.html">See the full campaign</a></p>' + '</div></section>'); } swapBombs(); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swapBombs); })();
+  if (donateBtn) donateBtn.remove(); /* Dec 9, 2026 — Block the Bombs action alert (approved by Elias): replace the Van Hollen spotlight at the top of the homepage with the Block the Bombs alert, and remove the Van Hollen campaign block from the top of the homepage. Done here, not in index.html: index.html is 5.4 MB and the push tool rejects it (HTTP 413). mapac-header.js is loaded by index.html only. */ (function () { function swapBombs() { var home = document.getElementById('home'); if (!home) return; var voice = document.getElementById('homeVoice'); if (voice) voice.remove(); var compare = document.querySelector('.home-compare'); if (compare) compare.remove(); var campaign = document.querySelector('.home-campaign'); if (campaign) campaign.remove(); if (document.getElementById('homeBombs')) return; home.insertAdjacentHTML('afterbegin', '<section class="home-voice" id="homeBombs" aria-labelledby="home-bombs-title">' + '<div class="cmp-cta voice-pulse">' + '<h3 id="home-bombs-title">BLOCK THE BOMBS ACT</h3>' + '<p>The Block the Bombs Act (H.R. 3565) had 83 cosponsors as of December 9, 2026. Ask your Representative to support it and to sign on when it is reintroduced in the new Congress.</p>' + '<div class="actions" style="justify-content:center;margin-top:14px">' + '<a class="btn voice-btn" href="action-block-the-bombs.html">Take action &rarr;</a></div>' + '<p style="margin:12px 0 0;font-size:14px">83 cosponsors as of December 9, 2026 &middot; <a href="action-block-the-bombs.html">See the full campaign</a></p>' + '</div></section>'); } swapBombs(); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swapBombs); })();
 })();
 
 /* Dec 14, 2026 — Mosque-attack action alert (Elias review-approved publish step):
@@ -224,3 +223,28 @@ gtag('js', new Date());
 
 /* MAPAC social footer on homepage (index.html unpushable) */
 (function(){var s=document.createElement('script');s.src='mapac-social-footer.js';s.defer=true;document.body.appendChild(s);})();
+
+/* Dec 22, 2026 audit P0-P2 homepage fixes (index.html unpushable) */
+(function(){
+ function fix(){
+  var menu=document.getElementById('mapacMenu');
+  if(menu && !menu.querySelector('a[href="voter-registration.html"]')){
+   var ul=menu.querySelector('ul'); if(ul){
+    var li1=document.createElement('li'); li1.innerHTML='<a href="virginia-2027.html">Virginia Election 2027</a>';
+    var li2=document.createElement('li'); li2.innerHTML='<a href="voter-registration.html">Voter Registration</a>';
+    var take=ul.querySelector('a[href="take-action.html"]'); var ref=take?take.parentNode:null;
+    ul.insertBefore(li1,ref); ul.insertBefore(li2,ref);
+   }
+  }
+  document.querySelectorAll('p,li,span,div,h2,h3').forEach(function(el){
+   if(el.children.length) return; var t=el.textContent;
+   if(t.indexOf('We were founded in 2002')===0) el.textContent='Muslim Americans faced a wave of suspicion and backlash in the years after September 11. Our founders believed the answer was not to retreat, but to participate — to build real relationships with elected officials, to register voters, and to make sure our community shows up, every election.';
+   else if(t.indexOf('Online donations open here once the donation form is connected')>-1) el.innerHTML='Online donations are not open yet. To give today, email <a href="mailto:info@mapac.org">info@mapac.org</a> or call (202) 495-1663.';
+   else if(t.indexOf('including the 11 Muslim candidates for Congress')>-1) el.textContent=t.replace('including the 11 Muslim candidates for Congress','including the Muslim candidates for Congress in MAPAC\u2019s report');
+   else if(t.indexOf('MAPAC-Live TV')>-1) el.textContent=t.replace('MAPAC-Live TV','MAPAC video');
+   else if(t.trim()==='No Wikimedia Commons portrait located.') el.remove();
+   else if(t.indexOf('Here is what our nonprofit status means')>-1) el.textContent=t.replace(' Here is what our nonprofit status means.','');
+  });
+ }
+ fix(); if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix);
+})();
