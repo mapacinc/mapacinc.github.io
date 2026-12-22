@@ -1,4 +1,4 @@
-/* MAPAC social footer — verified handles Dec 17, 2026. LinkedIn held until page loads publicly. */
+/* MAPAC social footer — verified handles Dec 17, 2026; LinkedIn verified public Dec 22, 2026. */
 (function () {
   if (document.getElementById('mapacSocialFooter')) return;
   var links = [
@@ -11,6 +11,7 @@
     ['Bluesky', 'https://bsky.app/profile/mapacorg.bsky.social'],
     ['UpScrolled', 'https://upscrolled.com/@MAPACorg'],
     ['Telegram', 'https://t.me/MAPACorg'],
+    ['LinkedIn', 'https://www.linkedin.com/company/mapacorg/'],
     ['WhatsApp', 'https://wa.me/12024951663']
   ];
   var bar = document.createElement('div');
