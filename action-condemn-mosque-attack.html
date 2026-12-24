@@ -81,7 +81,7 @@
 <div><label for="anzip">Zip Code</label><input id="anzip" placeholder="Zip Code" inputmode="numeric" autocomplete="postal-code" oninput="nativeToTop('anzip','wzip')"></div>
 </div>
 <label for="anletter">Your letter</label>
-<p class="small" style="margin:2px 0">Subject: Please condemn the Milwaukee domestic terrorist attack by name, and share what you will do to help prevent the next one.</p>
+<p class="small" style="margin:2px 0">Subject: Please condemn the December 11, 2026 mosque attack by name.</p>
 <textarea id="anletter" readonly aria-label="Your letter"></textarea>
 <button class="btn" type="submit" style="font-size:1.05em">Send my letter through Action Network</button>
 <p class="small" id="an-status" role="status"></p>
@@ -271,15 +271,21 @@ function matchDataset(){const st=document.getElementById('wstate').value;const c
 
 const LETTER=`Dear {official_title} {official_name},
 
-I am a {demonym}, writing to you from {writer_city}, {writer_state}. I am writing about the domestic terrorist attack on Friday, December 11, 2026, at the Milwaukee Islamic Dawah Center during Friday prayers. David (Dawud) Alston, 21, a volunteer security guard, was killed while protecting worshippers, and Antonio McGee was wounded. Milwaukee Police Chief Jeffrey Norman called it a "targeted attack on the Muslim community."
+I am a {demonym}, writing to you from {writer_city}, {writer_state}, about the domestic terrorist attack on Friday, December 11, 2026, at the Milwaukee Islamic Dawah Center during Friday prayers. David (Dawud) Alston, 21, a volunteer security guard, was killed while protecting worshippers, and Antonio McGee was wounded. Milwaukee Police Chief Jeffrey Norman called it a "targeted attack on the Muslim community."
 
-Michigan Senator-elect Abdul El-Sayed called it a "heinous, horrific act of terrorism." U.S. Senator Elissa Slotkin called it a "white supremacist terrorist act," U.S. Senator Brian Schatz of Hawaii called it "anti-Muslim terrorism," and Dearborn Mayor Abdullah Hammoud called it "an act of terrorism." I share their view that this was a domestic terrorist attack on a house of worship, and I respectfully ask you to name it the same way. That is the same honest name America would use if any other house of worship, of any faith, had been attacked to terrorize its community — one standard for every community and every actor, no more and no less.
+National leaders have already named this attack honestly, and I thank them. Michigan Senator-elect Abdul El-Sayed called it a "heinous, horrific act of terrorism." U.S. Senator Elissa Slotkin called it a "white supremacist terrorist act," U.S. Senator Brian Schatz called it "anti-Muslim terrorism," and Dearborn Mayor Abdullah Hammoud called it "an act of terrorism."
 
-Milwaukee is far from {locality}, but the concern is real here. Muslim families in {locality} attend mosques, send their children to school, work, and serve this community. After an attack like this, families look to their public officials for a clear statement that this violence is condemned and that every house of worship in our community will be protected.
+I also thank Congressman André Carson and Congresswoman Gwen Moore for organizing the December 15, 2026 Capitol Hill press conference to stop anti-Muslim hate, and every elected official who stood with them and spoke, including Sen. Dick Durbin, Sen. Chris Van Hollen, Sen. Adam Schiff, Sen. Peter Welch, Rep. Ilhan Omar, Rep. Rashida Tlaib, Rep. Lateefah Simon, Aisha Wahab, Congresswoman-elect Darializa Avila Chevalier, Rep. Joaquin Castro, Rep. Bill Foster, Rep. Grace Meng, Rep. Raja Krishnamoorthi, Rep. Ayanna Pressley, Rep. LaMonica McIver, Rep. Yassamin Ansari, Rep. Jonathan Jackson, and Rep. Andrea Salinas, together with the national civil-rights and faith leaders who joined them.
+
+Their public statements matter. They tell Muslim families across America: you belong here, your lives matter, and an attack on your house of worship will be named honestly. I respectfully ask you to join them.
+
+The December 11, 2026 attack was a domestic terrorist attack on a house of worship, and it should be named the same way. That is the same honest name America would use if any other house of worship, of any faith, had been attacked to terrorize its community — one standard for every community and every actor, no more and no less.
+
+Milwaukee is far from {locality}, but the concern is real here. Muslim families in {locality} attend mosques, send their children to school, work, and serve this community. After an attack like this, families look to their public officials for a clear statement that this violence is condemned and that every house of worship in our community will be protected. A private reply is not a public statement, and silence is not helpful.
 
 Whether you were elected or appointed, you hold a position of public trust. I respectfully ask you to do three things:
 
-1. Publicly condemn this domestic terrorist attack on a house of worship, and anti-Muslim violence, by name, in your own voice.
+1. Publicly condemn the December 11, 2026 domestic terrorist attack and anti-Muslim violence by name, in your own voice.
 2. Tell the people you serve what you will do, within your office's authority, to help prevent such attacks, including protecting houses of worship, enforcing hate-crime laws, and rejecting rhetoric that targets people for their faith.
 3. Reply to this letter with your position, so the people of {locality} and {writer_state} know where you stand.
 
@@ -369,7 +375,7 @@ function directBtns(o){const soc=o.socials||{};const enc=x=>encodeURIComponent(x
  h+=row('Website',o.website?('<a href="'+o.website+'" target="_blank" rel="noopener" title="Copies your letter, then opens the website" onclick="return copyAndOpen(event,decodeURIComponent(\''+enc(o.name)+'\'),\'website\',decodeURIComponent(\''+enc(o.website)+'\'))">Website ↗</a>'):none('No website on record'));
  h+=row('Contact form',o.contact_form_url?('<a href="'+o.contact_form_url+'" target="_blank" rel="noopener" title="Copies your letter, then opens the form" onclick="return copyAndOpen(event,decodeURIComponent(\''+enc(o.name)+'\'),\'contact_form\',decodeURIComponent(\''+enc(o.contact_form_url)+'\'))">Contact form ↗</a>'):none('No contact form on record'));
  return h+'</div>';}
-function buildMailtoFor(o,bccMapac){const subj=encodeURIComponent('Please condemn the Milwaukee domestic terrorist attack by name, and share what you will do to help prevent the next one');
+function buildMailtoFor(o,bccMapac){const subj=encodeURIComponent('Please condemn the December 11, 2026 mosque attack by name');
  const body=encodeURIComponent(letterTextFor(o));
  return 'mailto:'+o.email+'?'+(bccMapac?'bcc=info@mapac.org&':'')+'subject='+subj+'&body='+body;}
 let QUEUE=[],QIDX=0,SENT=new Set();
