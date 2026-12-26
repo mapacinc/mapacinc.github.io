@@ -256,7 +256,7 @@
     <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="tel" type="tel" autocomplete="tel" placeholder="e.g. (555) 555-0123"></div>
     <div class="field wide"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="e.g. you@example.org"></div>
     <div class="field"><label for="f-rep">Your Representative — fills in from your address, or pick from the list</label><input id="f-rep" name="rep" autocomplete="off" list="repList" placeholder="e.g. Smith"><datalist id="repList"></datalist><span class="zip-hint" id="repHint"></span></div>
-    <div class="consent-row"><label for="f-consent"><input type="checkbox" id="f-consent"> <span>Send MAPAC a copy of my details <span style="font-weight:400;color:var(--muted)">— so MAPAC can count this action and follow up.</span></span></label><p class="note">Privacy: information you provide on this page may be collected by MAPAC for security and follow-up purposes. Your name and address are also passed to Action Network, which sends your Step 3 letter to your Representative.</p></div>
+    <div class="consent-row"><p class="note">Privacy: when you enter your details and take action on this page, your name, email, phone, and address are sent to MAPAC so we can count this action and follow up, and your name and address are also passed to Action Network, which sends your letter to your Representative. See the full privacy disclosure at the bottom of this page.</p></div>
     <div class="remember-row"><span class="rnote" id="rememberNote">Your name, street address, ZIP, city, state, phone, and email are saved on this device only, as you type, and they make your next action faster. Your street address and ZIP are sent to the 5 Calls lookup service only to find your Representative.</span><button type="button" class="forget" id="forgetBtn">Forget my details</button></div>
   </form>
   <p class="note" id="fillStatus" role="status"></p>
@@ -612,19 +612,18 @@
   var DNT = navigator.doNotTrack === '1';
   function post(event, data, force){
     if(!TRACK_URL || (DNT && !force)) return;
-    var body=JSON.stringify(Object.assign({event:event, t:new Date().toISOString()}, data||{}));
+    var body=JSON.stringify(Object.assign({event:event, campaign:CAMPAIGN, t:new Date().toISOString()}, (window.mapacBase?window.mapacBase():{}), data||{}));
     try{ if(!(navigator.sendBeacon && navigator.sendBeacon(TRACK_URL, body))) fetch(TRACK_URL, {method:'POST', mode:'no-cors', body:body}); }catch(e){}
   }
   post('campaign_view', {campaign:CAMPAIGN, src:'direct'});
   var supporterLogged=false, actionDone={};
   function maybeLogSupporter(){
-    var c=document.getElementById('f-consent');
-    if(!c || !c.checked || supporterLogged) return;
+    if(supporterLogged) return;
     supporterLogged=true;
     var state=fval('f-state'), zip=fval('f-zip');
     var addr=[fval('f-street'), fval('f-city'), state].filter(Boolean).join(', ')+(zip?' '+zip:'');
     var rep=currentFullRep || fval('f-rep');
-    post('supporter', {name:fval('f-name'), email:fval('f-email'), phone:fval('f-phone'), address:addr, state:state, campaign:CAMPAIGN, offices:rep?('U.S. Representative '+rep):'representative'}, true);
+    post('supporter', {name:fval('f-name'), email:fval('f-email'), phone:fval('f-phone'), address:addr, street_address:fval('f-street'), city:fval('f-city'), zip:zip, entered_city:fval('f-city'), entered_state:state, entered_zip:zip, consent:'privacy_disclosure', state:state, campaign:CAMPAIGN, offices:rep?('U.S. Representative '+rep):'representative'}, true);
   }
   function confirmAction(action){
     actionDone[action]=true;
@@ -641,10 +640,6 @@
   });
   var callBtn=document.querySelector('a.callbtn');
   if(callBtn) callBtn.addEventListener('click', function(){ maybeLogSupporter(); });
-  var consentEl=document.getElementById('f-consent');
-  if(consentEl) consentEl.addEventListener('change', function(){
-    if(consentEl.checked && (actionDone.call||actionDone.post||actionDone.email)) maybeLogSupporter();
-  });
 
   /* Data */
   var LEAVING = [
@@ -1365,6 +1360,6 @@
   }
 })();
 </script>
-<script src="mapac-social-footer.js" defer></script>
+<script src="mapac-tracker.js" defer></script><script src="mapac-social-footer.js" defer></script>
 </body>
 </html>

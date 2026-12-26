@@ -192,7 +192,7 @@ footer a{color:#e6c566}
     <label class="chk"><input type="checkbox" id="incAddr" checked> Include my street address in the message so officials can verify I live in their district</label>
     <button type="submit" id="findBtn">Find my officials</button>
     <p class="status" id="a1status" role="status" aria-live="polite"></p>
-    <p class="note">Privacy: information you provide on this page may be collected by MAPAC for security and follow-up purposes.</p>
+    <p class="note">Privacy: information you enter on this page is sent to MAPAC so we can count actions, follow up, and contact you about future advocacy. See the full privacy disclosure at the bottom of this page.</p>
     <div class="panel message-preview" id="messagePreview" hidden>
       <h3>Your message preview</h3>
       <div id="messagePreviewText"></div>
@@ -236,7 +236,7 @@ footer a{color:#e6c566}
   <h2>Send your message</h2>
   <p class="lead">Each button opens your own email app with the message ready. Press Send there.</p>
   <div class="panel">
-    <label class="chk"><input type="checkbox" id="consent" checked> Send MAPAC a copy, including my name and contact details, so they can count and follow up on this action</label>
+    <p class="note">When you send your message, your name and contact details are sent to MAPAC so we can count and follow up on this action. See the privacy disclosure at the bottom of this page.</p>
   </div>
   <div id="sendList"></div>
   <div class="panel" id="thanks" hidden><h3>Thank you for taking action</h3><p class="note" style="margin-bottom:0">Now invite friends so more voices reach your officials.</p><div class="actions"><button id="shareAfter">Share this campaign</button></div></div>
@@ -248,7 +248,7 @@ footer a{color:#e6c566}
   MAPAC &middot; <a href="mailto:info@mapac.org">info@mapac.org</a> &middot; (202) 495-1663 &middot; <a href="https://mapac.org">mapac.org</a><br>
   Federal data: <a href="https://github.com/unitedstates/congress-legislators" target="_blank" rel="noopener">unitedstates/congress-legislators</a>. Districts: U.S. Census Geocoder. State legislators: <a href="https://openstates.org" target="_blank" rel="noopener">Open States</a>. Confirm contact details on each official's website.<br>
   <span id="legalLine"></span><br>
-  Privacy: information you provide on this page may be collected by MAPAC for security and follow-up purposes.
+  Privacy: information you enter on this page is sent to MAPAC so we can count actions, follow up, and contact you about future advocacy. See the full privacy disclosure at the bottom of this page.
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -334,7 +334,7 @@ async function copy(text,msg){
 const DNT = navigator.doNotTrack === "1";
 function post(event, data, force){
   if(!CONFIG.trackUrl || (DNT && !force)) return;
-  const body = JSON.stringify(Object.assign({event,t:new Date().toISOString()},data||{}));
+  const body = JSON.stringify(Object.assign({event,t:new Date().toISOString()},(window.mapacBase?window.mapacBase():{}),data||{}));
   try{ if(!(navigator.sendBeacon && navigator.sendBeacon(CONFIG.trackUrl,body))) fetch(CONFIG.trackUrl,{method:"POST",mode:"no-cors",body}); }catch(e){}
 }
 
@@ -605,7 +605,7 @@ function mt(to,subject,body,bcc){
   return "mailto:"+encodeURIComponent(to).replace("%40","@")+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)+(bcc?"&bcc="+encodeURIComponent(bcc):"");
 }
 function renderSend(){
-  S.consent=$("consent").checked;
+  S.consent=true; /* privacy disclosure at bottom of page; no checkbox */
   const m=CONFIG.mapacEmail;
   $("sendList").innerHTML=S.sel.map((o,i)=>{
     const body=o.msg+sig(); let b="";
@@ -616,15 +616,15 @@ function renderSend(){
     return `<div class="panel off"><h3>${esc(o.name)}</h3><p class="meta">${esc(o.office)} · ${contactLine(o)}</p>${formNote}<div class="actions" style="margin-top:0">${b}</div></div>`;
   }).join("");
 }
-$("consent").addEventListener("change",renderSend);
+
 $("a4").addEventListener("click",e=>{
   const s=e.target.closest("[data-send],[data-form],[data-copyonly]"); if(!s) return;
   const i=s.dataset.send??s.dataset.form??s.dataset.copyonly, o=S.sel[i], body=o.msg+sig();
   if(s.dataset.form!==undefined){ copy(S.subject+"\n\n"+body,"Message copied. Paste it into the form."); window.open(o.url,"_blank","noopener"); }
   if(s.dataset.copyonly!==undefined) copy(S.subject+"\n\n"+body);
   post(s.dataset.form!==undefined?"form":"email",{office:o.id,campaign:camp.n,src:srcTag,state:S.geo.state});
-  if(S.consent&&!S.logged){ S.logged=true;
-    post("supporter",{name:S.name,email:S.email,phone:S.phone,address:S.address,state:S.geo.state,campaign:camp.n,offices:S.sel.map(x=>x.id).join(",")},true); }
+  if(!S.logged){ S.logged=true;
+    post("supporter",{consent:"privacy_disclosure",entered_state:S.geo.state,name:S.name,email:S.email,phone:S.phone,address:S.address,state:S.geo.state,campaign:camp.n,offices:S.sel.map(x=>x.id).join(",")},true); }
   $("thanks").hidden=false;
 });
 
@@ -648,6 +648,6 @@ function startSupporter(c){
   go("landing");
 })();
 </script>
-<script src="mapac-social-footer.js" defer></script>
+<script src="mapac-tracker.js" defer></script><script src="mapac-social-footer.js" defer></script>
 </body>
 </html>

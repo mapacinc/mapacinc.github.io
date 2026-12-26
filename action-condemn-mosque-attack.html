@@ -63,7 +63,7 @@
 <label class="small" for="wcity">City</label><input id="wcity" oninput="cityTyped();fillActionNetwork();scheduleLookup()" placeholder="City (fills in from Zip Code)" autocomplete="address-level2">
 <label class="small" for="wstate">State</label><select id="wstate" onchange="stateTyped();fillActionNetwork();scheduleLookup()" aria-label="State"></select>
 <button class="btn" onclick="lookupAndRender()">Show my officials</button>
-<label class="small"><input type="checkbox" id="consent" style="width:auto" checked onchange="consentChanged()"> Send MAPAC a copy of my name, email, phone number, and address when I look up my officials, so MAPAC can follow up and count supporters. (Optional — untick if you do not want to share; for follow-up only.)</label>
+<p class="small">When you look up your officials, your name, email, phone number, and address are sent to MAPAC so we can count actions and follow up. See Privacy at the bottom of this page.</p>
 </div>
 </section>
 <div class="card" id="tier1" style="border:2px solid #1b2a4a"><h2>Step 1 — One click: President, Vice President, Congress and state officials</h2>
@@ -133,7 +133,7 @@
 <div class="card"><h2>Call your officials</h2><div id="calllist"></div><div id="callscript"></div><button class="btn alt" onclick="copyText('callscript',true)">Copy call script</button>
 <p class="small">Tap-to-call numbers are on each official card above. After your call, tell MAPAC who you called and what they said: WhatsApp (202) 495-1663 or info@mapac.org.</p></div>
 <div class="card"><h2>Post to your officials</h2><p class="small">Ready copy-paste posts. Tapping an official's Instagram, X, Facebook, Threads, or Bluesky button above automatically copies a post addressed to that official — then just paste it there. A website or contact-form button copies your letter to paste into the form. Or copy a post below — short posts for X, long posts for Facebook, Instagram (copy and paste), and WhatsApp — or use a share button. Then send MAPAC your post link or a screenshot — WhatsApp (202) 495-1663 or info@mapac.org — so your action is counted.</p><div id="postlist"></div><div id="posts"></div></div>
-<div class="card"><h2>Privacy</h2><p class="small"><strong>Privacy statement:</strong> This page is for advocacy purposes. By sharing your information with MAPAC, you consent to MAPAC using it to count how many people are taking action, to follow up on this action, and to contact you about future information and future actions. MAPAC will use your information for these advocacy purposes only — it will not sell your information or share it with outside parties for their own use. Anonymous action counts (page views, lookups, email/call/post clicks) are recorded automatically; your name, email, phone number, and address are shared with MAPAC only if the box above is checked — it is checked by default, so untick it if you do not want to share. When it is checked, your name, email, phone number, and address are sent to MAPAC when your address lookup completes. You may opt out of future contact at any time by emailing info@mapac.org. This page cannot send email silently. Buttons below open your own email app, phone, or social app — you check and send. Nothing is posted automatically.</p></div>
+<div class="card"><h2>Privacy</h2><p class="small"><strong>Privacy statement:</strong> MAPAC records anonymous page views, link clicks, reading time and scroll, and device/browser details (phone or computer, browser, language, time zone) using a random ID stored in your browser to tell new from returning visits, so we can understand our outreach. We do not collect your IP address or exact location, and we do not sell your information. When you enter your name, email, phone, or address on this site and look up your officials or submit a form, that information is sent to MAPAC so we can count actions, follow up, and contact you about future advocacy. Turn on Do Not Track to stop anonymous tracking, or email info@mapac.org to opt out or ask us to delete your information. MAPAC will use your information for these advocacy purposes only — it will not sell your information or share it with outside parties for their own use. Step 1 above is run by Action Network; information you submit there goes to Action Network and to the officials it contacts. This page cannot send email silently. Buttons open your own email app, phone, or social app — you check and send. Nothing is posted automatically.</p></div>
 <p class="small">MAPAC is a nonpartisan political action committee for Muslim Americans — it does not belong to or favor any party; we back candidates on their record and issues. Paid for by MAPAC. Not authorized by any candidate or candidate's committee.</p>
 </main><div id="toast" role="status" aria-live="polite"></div><footer>mapac.org · info@mapac.org · (202) 495-1663 · <a style="color:#c9a227" href="https://wa.me/12024951663">WhatsApp</a></footer>
 <script>
@@ -143,13 +143,14 @@ const ACTION_NETWORK_EMBED = "<link href='https://actionnetwork.org/css/style-em
 const CONFIG={trackUrl:"https://script.google.com/macros/s/AKfycbwTAMxJMRU3GKe91nEEy1pwz1m5RXwzCNxKHVDgZRD4b-A-JLT3T8cQY2jOO0w0tQB0hA/exec",campaign:"mosque-attack-condemn"};
 const DNT=navigator.doNotTrack==="1";
 function post(event,data,force){if(!CONFIG.trackUrl||(DNT&&!force))return;
- const body=JSON.stringify(Object.assign({event,campaign:CONFIG.campaign,t:new Date().toISOString()},data||{}));
+ const body=JSON.stringify(Object.assign({event,campaign:CONFIG.campaign,t:new Date().toISOString()},(window.mapacBase?window.mapacBase():{}),data||{}));
  try{if(!(navigator.sendBeacon&&navigator.sendBeacon(CONFIG.trackUrl,body)))fetch(CONFIG.trackUrl,{method:"POST",mode:"no-cors",body});}catch(e){}}
-post('page_view',{});
+/* page_view is sent by shared mapac-tracker.js */
 /* Supporter collection on address lookup: when lookup completes (districts
-   matched, Step 2 generated) and consent box is checked, post one record to
-   the MAPAC Google Sheet endpoint. Deduped per session/address; re-sends
-   only if name/email/address materially changes. Unticked = anonymous only. */
+   matched, Step 2 generated), post one record to the MAPAC Google Sheet
+   endpoint, under the privacy disclosure at the bottom of this page.
+   No checkbox. Deduped per session/address; re-sends only if
+   name/email/address materially changes. */
 let SUPPORTER_SENT_KEY='';
 function supporterRecord(trigger){
  const g=id=>(document.getElementById(id)||{}).value||'';
@@ -166,9 +167,9 @@ function supporterRecord(trigger){
   matched_address:(typeof LOOKUP!=='undefined'&&LOOKUP.matched)||'',
   source_page:location.href};}
 function collectSupporter(trigger){
- const box=document.getElementById('consent');
- if(!box||!box.checked)return false;
  const rec=supporterRecord(trigger);
+ rec.consent='privacy_disclosure';rec.lookup_completed='yes';
+ rec.entered_city=rec.city;rec.entered_state=rec.state;rec.entered_zip=rec.zip;
  if(!rec.street_address||!/^\d{5}$/.test(rec.zip))return false;
  const key=JSON.stringify([rec.name,rec.email,rec.phone,rec.street_address,rec.city,rec.state,rec.zip,rec.local_district,rec.house_district,rec.senate_district,rec.congressional_district]);
  if(key===SUPPORTER_SENT_KEY)return false;
@@ -179,8 +180,6 @@ let PHONE_COLLECT_TIMER=null;
 function phoneChanged(){fillActionNetwork();
  if(PHONE_COLLECT_TIMER)clearTimeout(PHONE_COLLECT_TIMER);
  PHONE_COLLECT_TIMER=setTimeout(()=>{if(typeof LOOKUP!=='undefined'&&(LOOKUP.status==='matched'||LOOKUP.status==='manual'))collectSupporter('phone_updated');},1200);}
-function consentChanged(){
- if(document.getElementById('consent').checked&&typeof LOOKUP!=='undefined'&&(LOOKUP.status==='matched'||LOOKUP.status==='manual'))collectSupporter('consent_checked');}
 /* Generic jurisdiction system: officials are data, keyed by state + county/city.
    To add a jurisdiction, add one record to DATASETS with state, county, cities, zips,
    districts, legislativeDistricts, and verified officials (name, title, rank, district,
@@ -660,5 +659,5 @@ async function copyText(id,isText){const el=document.getElementById(id);const ok
  post(id.startsWith('post')?'post_copy':'copy_click',{item:id});
  showToast(ok?'Copied — paste it there.':'Could not copy automatically.<br><button onclick="retryCopy()">Copy again</button>',!ok);}
 render();
-</script><script src="mapac-social-footer.js" defer></script>
+</script><script src="mapac-tracker.js" defer></script><script src="mapac-social-footer.js" defer></script>
 </body></html>

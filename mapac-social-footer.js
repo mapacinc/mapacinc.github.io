@@ -23,7 +23,7 @@
     if (i) html += ' <span aria-hidden="true" style="color:#c9a227">·</span> ';
     html += '<a href="' + l[1] + '" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:3px">' + l[0] + '</a>';
   });
-  html += '</div><div><a href="https://mapac.org" style="color:#fff">mapac.org</a> · <a href="mailto:info@mapac.org" style="color:#fff">info@mapac.org</a> · <a href="tel:+12024951663" style="color:#fff">(202) 495-1663</a></div>';
+  html += '</div><div style="max-width:900px;margin:10px auto 0;font-size:13px;line-height:1.55;color:#e8ecf4">Privacy: MAPAC records anonymous page views, link clicks, reading time and scroll, and device/browser details (phone or computer, browser, language, time zone) using a random ID stored in your browser to tell new from returning visits, so we can understand our outreach. We do not collect your IP address or exact location, and we do not sell your information. When you enter your name, email, phone, or address on this site and look up your officials or submit a form, that information is sent to MAPAC so we can count actions, follow up, and contact you about future advocacy. Turn on Do Not Track to stop anonymous tracking, or email info@mapac.org to opt out or ask us to delete your information.</div><div><a href="https://mapac.org" style="color:#fff">mapac.org</a> · <a href="mailto:info@mapac.org" style="color:#fff">info@mapac.org</a> · <a href="tel:+12024951663" style="color:#fff">(202) 495-1663</a></div>';
   bar.innerHTML = html;
   var footer = document.querySelector('footer');
   if (footer && footer.parentNode) footer.parentNode.insertBefore(bar, footer.nextSibling);

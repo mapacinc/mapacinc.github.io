@@ -178,7 +178,7 @@ footer a{color:#e6c566}
   MAPAC &middot; <a href="mailto:info@mapac.org">info@mapac.org</a> &middot; (202) 495-1663 &middot; <a href="https://mapac.org">mapac.org</a><br>
   Federal data: <a href="https://github.com/unitedstates/congress-legislators" target="_blank" rel="noopener">unitedstates/congress-legislators</a>. Districts: U.S. Census Geocoder. Confirm contact details on each official's website.<br>
   <span id="legalLine"></span><br>
-  Privacy: information you provide on this page may be collected by MAPAC for security and follow-up purposes.
+  Privacy: information you enter on this page is sent to MAPAC so we can count actions, follow up, and contact you about future advocacy. See the full privacy disclosure at the bottom of this page.
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -292,6 +292,6 @@ $("legalLine").textContent=CONFIG.legalLine;
   if(!list.length) $("campStatus").textContent="The campaign list could not be loaded.";
 })();
 </script>
-<script>(function(){var s=document.querySelector('.ta-spot');var sec=document.getElementById('campaignsSec');if(!s||!sec)return;sec.after(s);})();</script><script src="mapac-social-footer.js" defer></script>
+<script>(function(){var s=document.querySelector('.ta-spot');var sec=document.getElementById('campaignsSec');if(!s||!sec)return;sec.after(s);})();</script><script src="mapac-tracker.js" defer></script><script src="mapac-social-footer.js" defer></script>
 </body>
 </html>

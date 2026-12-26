@@ -221,6 +221,9 @@ gtag('js', new Date());
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addMosque);
 })();
 
+/* MAPAC site tracker on homepage (index.html unpushable) */
+(function(){var s=document.createElement('script');s.src='mapac-tracker.js';s.defer=true;document.body.appendChild(s);})();
+
 /* MAPAC social footer on homepage (index.html unpushable) */
 (function(){var s=document.createElement('script');s.src='mapac-social-footer.js';s.defer=true;document.body.appendChild(s);})();
 
