@@ -86,7 +86,9 @@
 <button class="btn" type="submit" style="font-size:1.05em">Send my letter through Action Network</button>
 <p class="small" id="an-status" role="status"></p>
 </form>
-<div id="an-embed"><!-- ACTION NETWORK EMBED: Elias incorporates the Bangladesh campaign embed here. --></div>
+<div id="an-embed">
+<link href='https://actionnetwork.org/css/style-embed-v3.css' rel='stylesheet' type='text/css' /><script src='https://actionnetwork.org/widgets/v6/letter/please-stand-with-bangladesh-no-return-of-sheikh-hasina-outside-the-law?format=js&source=widget'></script><div id='can-letter-area-please-stand-with-bangladesh-no-return-of-sheikh-hasina-outside-the-law' style='width: 100%'><!-- this div is the target for our HTML insertion --></div>
+</div>
 <p class="small" id="an-note">Check each field in the form above before sending — your details from the top of this page copy down into it automatically.</p></div>
 <div class="card" id="step2prompt"><h2>Step 2 — Your officials</h2>
 <p class="small"><strong>Enter your street address and Zip Code in the top section above.</strong> Step 2 will then be generated here as a new section with all of the officials who represent your address — each one with email, phone, and social media buttons built into their card.</p></div>
@@ -132,8 +134,8 @@
 </main><div id="toast" role="status" aria-live="polite"></div><footer>mapac.org · info@mapac.org · (202) 495-1663 · <a style="color:#c9a227" href="https://wa.me/12024951663">WhatsApp</a></footer>
 <script>
 /* ===== ACTION NETWORK — Elias: paste your campaign link and/or embed code here ===== */
-const ACTION_NETWORK_URL = "";   /* e.g. "https://actionnetwork.org/letters/your-campaign" */
-const ACTION_NETWORK_EMBED = ""; /* Elias incorporates the Bangladesh Action Network embed here */
+const ACTION_NETWORK_URL = "https://actionnetwork.org/letters/please-stand-with-bangladesh-no-return-of-sheikh-hasina-outside-the-law";
+const ACTION_NETWORK_EMBED = "<link href='https://actionnetwork.org/css/style-embed-v3.css' rel='stylesheet' type='text/css' /><script src='https://actionnetwork.org/widgets/v6/letter/please-stand-with-bangladesh-no-return-of-sheikh-hasina-outside-the-law?format=js&source=widget'><\/script><div id='can-letter-area-please-stand-with-bangladesh-no-return-of-sheikh-hasina-outside-the-law' style='width: 100%'><!-- this div is the target for our HTML insertion --></div>";
 const CONFIG={trackUrl:"https://script.google.com/macros/s/AKfycbwTAMxJMRU3GKe91nEEy1pwz1m5RXwzCNxKHVDgZRD4b-A-JLT3T8cQY2jOO0w0tQB0hA/exec",campaign:"stand-with-bangladesh"};
 const DNT=navigator.doNotTrack==="1";
 function post(event,data,force){if(!CONFIG.trackUrl||(DNT&&!force))return;
