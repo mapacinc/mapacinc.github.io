@@ -251,3 +251,23 @@ gtag('js', new Date());
  }
  fix(); if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix);
 })();
+
+/* Dec 29, 2026 — Bangladesh action alert (Elias publish go-ahead):
+   insert at very top of homepage, ABOVE mosque banner. index.html unpushable. */
+(function () {
+  function addBangladesh() {
+    var home = document.getElementById('home');
+    if (!home || document.getElementById('homeBangladesh')) return;
+    home.insertAdjacentHTML('afterbegin',
+      '<section class="home-voice" id="homeBangladesh" aria-labelledby="home-bangladesh-title">' +
+      '<div class="cmp-cta voice-pulse">' +
+      '<h3 id="home-bangladesh-title">ACTION ALERT: STAND WITH BANGLADESH</h3>' +
+      '<p>On December 28, Sheikh Hasina came to the Bangladesh border but did not surrender or seek a lawful handover \u2014 at least 17 people were killed and more than 100 injured. Ask Congress to defend Bangladesh\u2019s sovereignty and lawful process, and urge Prime Minister Modi\u2019s administration to stop interfering and decide the extradition request.</p>' +
+      '<div class="actions" style="justify-content:center;margin-top:14px">' +
+      '<a class="btn voice-btn" href="action-stand-with-bangladesh.html">Take action &rarr;</a></div>' +
+      '<p style="margin:12px 0 0;font-size:14px">No return of Sheikh Hasina outside the law</p>' +
+      '</div></section>');
+  }
+  addBangladesh();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBangladesh);
+})();
