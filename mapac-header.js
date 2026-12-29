@@ -252,8 +252,8 @@ gtag('js', new Date());
  fix(); if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix);
 })();
 
-/* Dec 29, 2026 — Bangladesh action alert (Elias publish go-ahead):
-   insert at very top of homepage, ABOVE mosque banner. index.html unpushable. */
+/* Dec 29, 2026 — Bangladesh press release + action alert (Elias publish go-ahead):
+   headline + first paragraph at very top of homepage, ABOVE mosque banner. index.html unpushable. */
 (function () {
   function addBangladesh() {
     var home = document.getElementById('home');
@@ -261,10 +261,11 @@ gtag('js', new Date());
     home.insertAdjacentHTML('afterbegin',
       '<section class="home-voice" id="homeBangladesh" aria-labelledby="home-bangladesh-title">' +
       '<div class="cmp-cta voice-pulse">' +
-      '<h3 id="home-bangladesh-title">ACTION ALERT: STAND WITH BANGLADESH</h3>' +
-      '<p>On December 28, Sheikh Hasina came to the Bangladesh border but did not surrender or seek a lawful handover \u2014 at least 17 people were killed and more than 100 injured. Ask Congress to defend Bangladesh\u2019s sovereignty and lawful process, and urge Prime Minister Modi\u2019s administration to stop interfering and decide the extradition request.</p>' +
-      '<div class="actions" style="justify-content:center;margin-top:14px">' +
-      '<a class="btn voice-btn" href="action-stand-with-bangladesh.html">Take action &rarr;</a></div>' +
+      '<h3 id="home-bangladesh-title">MAPAC Strongly Condemns the Unlawful Return Attempt of Sheikh Hasina</h3>' +
+      '<p>The Muslim American Political Action Committee (MAPAC) strongly condemns the unlawful return attempt of former Prime Minister Sheikh Hasina at the Petrapole\u2013Benapole border on December 28, 2026, and the incited violence that followed, in which at least 17 people were killed and more than 100 injured. Bangladesh did not bar a lawful return: she could have surrendered to the Bangladeshi authorities to face her case, yet she did neither that nor return through extradition. Bangladeshi Americans are an important part of our organization, and MAPAC does not agree with Prime Minister Modi\u2019s administration interfering in Bangladesh\u2019s internal affairs \u2014 this is not about the people of India, who have nothing to do with this decision; most people in India do not agree with Prime Minister Modi\u2019s administration interfering in other countries, and no one in India should support this type of interference with another country.</p>' +
+      '<div class="actions" style="justify-content:center;margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">' +
+      '<a class="btn voice-btn" href="press-release-bangladesh-hasina.html">Read the full press release</a>' +
+      '<a class="btn voice-btn" style="background:#1f7a3d;color:#fff" href="action-stand-with-bangladesh.html">Take action &rarr;</a></div>' +
       '<p style="margin:12px 0 0;font-size:14px">No return of Sheikh Hasina outside the law</p>' +
       '</div></section>');
   }
