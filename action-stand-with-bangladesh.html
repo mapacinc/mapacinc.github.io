@@ -176,6 +176,16 @@ let PHONE_COLLECT_TIMER=null;
 function phoneChanged(){fillActionNetwork();
  if(PHONE_COLLECT_TIMER)clearTimeout(PHONE_COLLECT_TIMER);
  PHONE_COLLECT_TIMER=setTimeout(()=>{if(typeof LOOKUP!=='undefined'&&(LOOKUP.status==='matched'||LOOKUP.status==='manual'))collectSupporter('phone_updated');},1200);}
+/* Supporter capture on form entry (Dec 29 2026 fix): do not wait only for a
+   successful district lookup — if a visitor enters name/email/street/ZIP
+   and uses Step 1, record the supporter under the privacy disclosure. */
+let FORM_COLLECT_TIMER=null;
+function scheduleFormCollect(){if(FORM_COLLECT_TIMER)clearTimeout(FORM_COLLECT_TIMER);
+ FORM_COLLECT_TIMER=setTimeout(()=>{const e=(document.getElementById('wemail')||{}).value||'';
+  if(e.includes('@'))collectSupporter('form_entered');},1500);}
+['wfirst','wlast','wemail','wphone','waddr','wzip','wcity','wstate'].forEach(id=>{
+ const el=document.getElementById(id);if(el)el.addEventListener('input',scheduleFormCollect);});
+
 /* Generic jurisdiction system: officials are data, keyed by state + county/city.
    To add a jurisdiction, add one record to DATASETS with state, county, cities, zips,
    districts, legislativeDistricts, and verified officials (name, title, rank, district,
